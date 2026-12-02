@@ -1,0 +1,10 @@
+timestamp,elapsed_s,evento,pwm,distancia,altura,error,setpoint,modo,memberships_NG,memberships_NP,memberships_CE,memberships_PP,memberships_PG,adapt_step,adapt_target,detalle
+21:04:59.745,20.98,TX_CMD,,,,,,,,,,,,,,ECHO:2
+21:05:00.244,21.48,TX_CMD,,,,,,,,,,,,,,TRIG:4
+21:05:03.303,24.54,TX_CMD,,,,,,,,,,,,,,b
+21:05:03.311,24.54,ARRANQUE_FORZADO,1023,,,,,,,,,,,,,PWM 1023 por 1s
+21:05:04.309,25.54,PWM,1,0.0,0.0,,,,,,,,,,,
+21:05:05.908,27.14,PWM,0,0.0,0.0,,,,,,,,,,,
+21:05:05.912,27.14,SENSOR,0,33.0,4.0,,,,,,,,,,,
+21:05:08.502,29.73,PWM,20,33.0,4.0,,,,,,,,,,,
+21:05:08.503,29.74,SENSOR,20,33.2,3.8,,,,,,,,,,,

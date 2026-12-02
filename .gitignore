@@ -1,0 +1,12 @@
+# Archivos generados
+__pycache__/
+*.pyc
+*.exe
+datos/simulaciones/
+
+# Configuracion local del editor (rutas del equipo)
+.vscode/
+
+# Volcado de la memoria del ESP32 y versiones antiguas: se quedan solo en local
+respaldos/
+*.bin

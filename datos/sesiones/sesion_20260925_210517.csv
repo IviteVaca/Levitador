@@ -1,0 +1,2 @@
+timestamp,elapsed_s,evento,pwm,distancia,altura,error,setpoint,modo,memberships_NG,memberships_NP,memberships_CE,memberships_PP,memberships_PG,adapt_step,adapt_target,detalle
+21:05:28.842,11.51,SESSION_END,,,,,,,,,,,,,,duracion=11.5s

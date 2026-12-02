@@ -1,0 +1,5 @@
+timestamp,elapsed_s,evento,pwm,distancia,altura,error,setpoint,modo,memberships_NG,memberships_NP,memberships_CE,memberships_PP,memberships_PG,adapt_step,adapt_target,detalle
+20:24:10.051,23.25,TX_CMD,,,,,,,,,,,,,,ECHO:2
+20:24:10.594,23.79,TX_CMD,,,,,,,,,,,,,,TRIG:4
+20:24:27.983,41.18,TX_CMD,,,,,,,,,,,,,,a
+20:24:27.990,41.19,MODO_CHANGE,,,,,,APRENDIDO_ON,,,,,,,,"MODO APRENDIDO: ON  (setpoint=18.5 cm, datos=0/38)"

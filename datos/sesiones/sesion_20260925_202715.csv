@@ -1,0 +1,11 @@
+timestamp,elapsed_s,evento,pwm,distancia,altura,error,setpoint,modo,memberships_NG,memberships_NP,memberships_CE,memberships_PP,memberships_PG,adapt_step,adapt_target,detalle
+20:28:24.060,68.88,TX_CMD,,,,,,,,,,,,,,a
+20:28:24.067,68.89,MODO_CHANGE,,,,,,APRENDIDO_ON,,,,,,,,"MODO APRENDIDO: ON  (setpoint=18.5 cm, datos=0/38)"
+20:28:28.558,73.38,TX_CMD,,,,,,,,,,,,,,TRIG:4
+20:28:29.662,74.48,TX_CMD,,,,,,,,,,,,,,ECHO:2
+20:29:16.807,121.63,TX_CMD,,,,,,,,,,,,,,m
+20:29:16.906,121.73,PWM,830,0.0,0.0,,,,,,,,,,,
+20:29:16.907,121.73,SENSOR,830,3.6,33.4,,,,,,,,,,,
+20:30:54.581,219.40,TX_CMD,,,,,,,,,,,,,,x
+20:30:54.591,219.41,APAGADO,0,,,,,,,,,,,,,
+20:35:54.971,519.79,SESSION_END,,,,,,,,,,,,,,duracion=519.8s
