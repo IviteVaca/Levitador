@@ -12,7 +12,7 @@ import numpy as np
 
 from graficar_activaciones import COLOR, DESDE, NOMBRE, RAIZ, leer, metricas
 
-SALIDA = os.path.join(RAIZ, "resultados", "graficas", "entrega_redes_neuronales", "version_2")
+SALIDA = os.path.join(RAIZ, "resultados", "equipo_real", "redes_neuronales", "version_2")
 CORRIDAS = {"TANH": "sesion_20261127_205539.csv", "SIGMOIDE": "sesion_20261127_210521.csv",
             "RELU": "sesion_20261127_210730.csv"}
 ARCHIVO = {"TANH": "1_Tangente_hiperbolica_v2.png", "SIGMOIDE": "2_Sigmoide_v2.png", "RELU": "3_ReLU_v2.png"}

@@ -28,7 +28,8 @@ class Exportar:
     @staticmethod
     def _carpeta_graficas():
         carpeta = os.path.join(CARPETA_APP, "resultados", "graficas")
-        return carpeta if os.path.isdir(carpeta) else CARPETA_APP
+        os.makedirs(carpeta, exist_ok=True)
+        return carpeta
 
     def exportar_figura(self, pestana, ruta, dpi=150):
         self._actualizar_artistas(pestana)  # el archivo lleva los últimos datos aunque falte un redibujo

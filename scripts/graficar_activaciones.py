@@ -15,8 +15,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SALIDA = os.path.join(RAIZ, "resultados", "graficas", "activaciones")
+SALIDA = os.path.join(RAIZ, "resultados", "equipo_real", "redes_neuronales")
 NOMBRE = {"TANH": "Tangente hiperbólica", "SIGMOIDE": "Sigmoide", "RELU": "ReLU"}
+ARCHIVO = {"TANH": "1_Tangente_hiperbolica_30s.png", "SIGMOIDE": "2_Sigmoide_30s.png", "RELU": "3_ReLU_30s.png"}
 COLOR = {"TANH": "#1f77b4", "SIGMOIDE": "#d97706", "RELU": "#15803d"}
 DESDE = 6.0   # s: las métricas se calculan a partir de aquí
 
@@ -79,11 +80,11 @@ def main():
         fig, ejes = figura(f"Red neuronal {NOMBRE[k]} — equipo real — {c['t'][-1]:.1f} s de control\nDesde {DESDE:g} s: {a:.0f} % en ±1.5 cm, "
                            f"{b:.0f} % en ±3 cm, error medio {m:.2f} cm")
         dibujar(ejes, c, COLOR[k], NOMBRE[k])
-        guardar(fig, ejes, f"red_{k.lower()}.png")
+        guardar(fig, ejes, ARCHIVO[k])
     fig, ejes = figura("Comparación de activaciones — equipo real (una corrida de 30 s de cada una)")
     for k, c in corridas.items():
         dibujar(ejes, c, COLOR[k], f"{NOMBRE[k]}: error medio {metricas(c)[2]:.2f} cm")
-    guardar(fig, ejes, "comparacion_activaciones_30s.png")
+    guardar(fig, ejes, "4_Comparacion_solapada_30s.png")
     with open(os.path.join(SALIDA, "resumen.csv"), "w", newline="", encoding="utf-8") as f:
         csv.writer(f).writerows(filas)
     for fila in filas:

@@ -16,7 +16,7 @@ sys.path.insert(0, RAIZ)
 from levitador_app.ventana import App  # noqa: E402
 from levitador_app.vista_simulador import P_SIM  # noqa: E402
 
-SALIDA = os.path.join(RAIZ, "resultados", "simulacion_firmware")
+SALIDA = os.path.join(RAIZ, "resultados", "simulacion", "firmware")
 
 
 def correr(app, segundos):

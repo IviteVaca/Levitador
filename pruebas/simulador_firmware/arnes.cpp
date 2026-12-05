@@ -7,7 +7,7 @@
 #include <deque>
 #include <iostream>
 #include "Arduino.h"
-#include "../../entrenamiento/simulador.h"
+#include "../../apoyo/comun/simulador.h"
 
 static Planta planta;
 static uint64_t t_us = 0, t_planta_us = 50000;

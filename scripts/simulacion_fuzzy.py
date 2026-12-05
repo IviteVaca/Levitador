@@ -19,7 +19,7 @@ from matplotlib.patches import FancyBboxPatch
 import random
 import os
 
-SALIDA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "resultados")
+SALIDA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "resultados", "simulacion", "difuso_antiguo")
 
 # ============================================================
 # FUNCIONES DE PERTENENCIA TRAPEZOIDAL

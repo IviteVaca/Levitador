@@ -1,7 +1,7 @@
 // Formato de las líneas serie que lee la app. C++ puro para poder probarlo en el PC.
 #pragma once
 #include <stdio.h>
-#include "control/controlador.h"
+#include "modos/controlador.h"
 
 namespace lev {
 

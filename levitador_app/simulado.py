@@ -20,7 +20,7 @@ def compilar_si_hace_falta():
     """Compila el simulador con g++ si no existe o si cambió el firmware o la física."""
     firmware = os.path.join(CARPETA_APP, "firmware", "levitador")
     unidades = [os.path.join(CARPETA_APP, "simulador", "simulador.cpp"), os.path.join(firmware, "Sensor.cpp"),
-                *glob.glob(os.path.join(firmware, "src", "control", "*.cpp"))]
+                *glob.glob(os.path.join(firmware, "src", "modos", "**", "*.cpp"), recursive=True)]
     dependencias = unidades + glob.glob(os.path.join(firmware, "**", "*.h"), recursive=True) + [
         os.path.join(firmware, "levitador.ino"), os.path.join(CARPETA_APP, "simulador", "fisica.h")]
     if os.path.exists(EJECUTABLE) and os.path.getmtime(EJECUTABLE) >= max(map(os.path.getmtime, dependencias)):

@@ -1,4 +1,4 @@
-"""Controlador difuso: mismas fórmulas que firmware/levitador/src/control/modo_difuso.cpp."""
+"""Controlador difuso: mismas fórmulas que firmware/levitador/src/modos/ (fuzzy_* y comun/difuso_base)."""
 
 from __future__ import annotations
 

@@ -1,8 +1,8 @@
 // Evalúa los seis modos sobre la física de fisica.h con temperaturas, pelotas, tubos y
 // posiciones aleatorias. La PWM de despegue se obtiene con la misma rampa del firmware.
-//   g++ -std=c++17 -O2 -static simulador/evaluar_fisico.cpp firmware/levitador/src/control/*.cpp
+//   g++ -std=c++17 -O2 -static simulador/evaluar_fisico.cpp $(find firmware/levitador/src/modos -name '*.cpp')
 #include <stdio.h>
-#include "../firmware/levitador/src/control/controlador.h"
+#include "../firmware/levitador/src/modos/controlador.h"
 #include "fisica.h"
 
 int main() {

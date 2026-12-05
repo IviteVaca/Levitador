@@ -7,25 +7,39 @@ Seis modos de control: tres difusos, red neuronal, aprendizaje por refuerzo e h�
     app.py                 punto de entrada de la app  ->  python app.py
     levitador_app/         app dividida en módulos (lógica + una vista por pestaña)
     firmware/levitador/    sketch del ESP32 (C++)
-      src/control/         un archivo por modo (modo_*.cpp) y sus pesos (pesos_*.h)
-    entrenamiento/         simulador y entrenamiento en C++; graficar.py hace las figuras
-    resultados/            entrenamiento/ (nuevo), graficas/ (corridas con la app), figuras fuzzy
+      src/modos/           una carpeta por modo (tabla «Modos»)
+    entrenamiento/         supervisado/, no_supervisado/ y refuerzo/
+    apoyo/                 código que usan los entrenamientos, comparación y gráficas
+    resultados/
+      entrenamiento/       curvas y comparación que producen los entrenamientos
+      equipo_real/         mediciones del equipo: redes_neuronales/ y difuso_anterior/
+      simulacion/          NO son del equipo: aprendizajes_260s/, firmware/, difuso_antiguo/
+      pdf/                 las gráficas reunidas (python scripts/generar_pdf.py)
+      graficas/            donde guarda la app (se crea sola)
     datos/                 sesiones/ (registro serie) y calibracion.csv
     pruebas/               python pruebas/prueba_app_sin_hardware.py
     scripts/               simulación difusa antigua y auditoría
-    respaldos/             versiones anteriores (incluye el firmware levitador_nn)
+    respaldos/             versiones anteriores (solo en local, no se suben a git)
 
-## Modos
+## Modos (firmware/levitador/src/modos/)
 
-| MET:n | Modo            | Archivo             | Cómo se obtiene                              |
-|-------|-----------------|---------------------|----------------------------------------------|
-| 0-2   | Difuso          | modo_difuso.cpp     | reglas Mamdani 5x5 (COG, COS, MOM)           |
-| 3     | Red neuronal    | modo_neuronal.cpp   | supervisada: imita un PID ajustado           |
-| 4     | Refuerzo        | modo_refuerzo.cpp   | PPO (actor 4-16-16-1)                        |
-| 5     | Híbrido         | modo_hibrido.cpp    | atención Q, K, V sobre los tres anteriores   |
+    difusos/
+      Fuzzy_Derivada/                      MET:0  (centroide)
+      Centro_Suma/                         MET:1
+      Resp_Media_Maximo/                   MET:2
+    redes_neuronales/                      MET:3
+      Red_Neuronal_Tangente_Hiperbolica/   ACT:TANH
+      Red_Neuronal_Sigmoide/               ACT:SIGMOIDE
+      Red_Neuronal_ReLU/                   ACT:RELU
+    aprendizaje_refuerzo/                  MET:4
+    hibrido/                               MET:5  (atención Q, K, V)
+    comun/                                 lo que comparten
 
-La red neuronal tiene tres activaciones: `ACT:TANH`, `ACT:SIGMOIDE`, `ACT:RELU`
-(se escriben en la pestaña Monitor).
+## Aprendizajes (entrenamiento/)
+
+    supervisado/        las tres redes imitan a un PID, una carpeta por activación
+    no_supervisado/     k-means sobre corridas reales (no controla la pelota)
+    refuerzo/           PPO y el híbrido de atención (mapa_atencion.cpp lo muestra paso a paso)
 
 ## Levitador virtual (sin hardware)
 
@@ -84,10 +98,27 @@ con el circuito conectado la placa no arrancaba ni se dejaba grabar.
 | Refuerzo         | 96.5         | 98.6       | 0.35             |
 | Híbrido          | 96.9         | 98.8       | 0.27             |
 
+## Resultados en el EQUIPO REAL (redes neuronales, 27/11/2026)
+
+Una corrida de 30 s por activación, referencia 10 cm, métricas desde los 6 s.
+Gráficas en `resultados/equipo_real/redes_neuronales/`.
+
+| Activación           | % en ±1.5 cm | % en ±3 cm | error medio (cm) |
+|----------------------|--------------|------------|------------------|
+| Tangente hiperbólica | 75           | 93         | 1.14             |
+| Sigmoide             | 71           | 94         | 1.18             |
+| ReLU                 | 96           | 100        | 0.49             |
+
+La de tangente hiperbólica es la primera corrida; en dos repeticiones posteriores la pelota no se
+sostuvo con el ventilador al máximo (causa sin determinar). Una corrida por activación no basta
+para afirmar cuál es mejor.
+
 ## Limitaciones
 
-- **Nada se ha probado todavía en el equipo real.** El simulador no está identificado con tu
-  planta: solo el rango de PWM de flotación (780-980) sale de corridas grabadas.
+- En el equipo real **solo se han probado las redes neuronales**. Los difusos no tienen una corrida
+  de control válida, y refuerzo e híbrido solo se han probado en simulación.
+- La pelota despegó solo con PWM 1023: queda muy poco margen para subir la potencia.
+- El simulador no está identificado con la planta real.
 - El control difuso en C++ da los mismos valores que la app, pero la forma de convertirlos en PWM
   (PWM de despegue + integral KI + u·U_N) se reconstruyó: el firmware difuso original no estaba aquí.
 - El híbrido aprendió una mezcla casi fija (red neuronal y refuerzo a partes parecidas) y casi no
@@ -95,4 +126,4 @@ con el circuito conectado la placa no arrancaba ni se dejaba grabar.
 
 ## Primera prueba en el equipo
 
-Empezar en modo Centroide, con la mano cerca de DETENER; después probar los demás uno por uno.
+Empezar con la mano cerca de DETENER y probar los métodos uno por uno.

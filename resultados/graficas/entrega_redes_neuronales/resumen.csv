@@ -1,4 +1,0 @@
-activacion,pwm_despegue,pct_1_5cm,pct_3cm,error_medio_cm,pct_pwm_1023
-TANH,1023,74.8,92.7,1.14,67.1
-SIGMOIDE,1023,71.5,94.4,1.18,64.8
-RELU,1023,96.5,100.0,0.49,36.7

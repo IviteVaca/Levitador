@@ -2,7 +2,7 @@
 Prueba de extremo a extremo SIN hardware: levitador.ino (real) + pelota simulada + app real.
 
 Uso:  python pruebas/simulador_firmware/probar.py        (necesita g++)
-Gráficas y CSV quedan en resultados/simulacion_firmware/.
+Gráficas y CSV quedan en resultados/simulacion/firmware/.
 """
 
 import glob
@@ -20,7 +20,7 @@ sys.path.insert(0, RAIZ)
 import app as A  # noqa: E402
 from levitador_app.sesion import Sesion  # noqa: E402
 
-SALIDA = os.path.join(RAIZ, "resultados", "simulacion_firmware")
+SALIDA = os.path.join(RAIZ, "resultados", "simulacion", "firmware")
 EXE = os.path.join(AQUI, "arnes.exe")
 fallas = []
 
@@ -32,7 +32,7 @@ def verificar(nombre, ok, detalle=""):
 
 
 def compilar():
-    control = glob.glob(os.path.join(RAIZ, "firmware", "levitador", "src", "control", "*.cpp"))
+    control = glob.glob(os.path.join(RAIZ, "firmware", "levitador", "src", "modos", "**", "*.cpp"), recursive=True)
     subprocess.run(["g++", "-std=c++17", "-O2", "-static", "-Wall", "-I" + AQUI,
                     "-I" + os.path.join(RAIZ, "firmware", "levitador"), os.path.join(AQUI, "arnes.cpp"),
                     os.path.join(RAIZ, "firmware", "levitador", "Sensor.cpp"), *control, "-x", "none",

@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 *.exe
 datos/simulaciones/
+resultados/simulacion/firmware/sesion_*.csv
 
 # Configuracion local del editor (rutas del equipo)
 .vscode/

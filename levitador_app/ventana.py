@@ -29,6 +29,16 @@ from .vista_respuesta import (VistaRespuesta)
 from .simulado import (OPCION_SIMULADOR, PUERTO_SIMULADOR, ConexionSimulada)
 from .vista_simulador import VistaSimulador
 
+GRUPOS_METODOS = (   # (grupo, ((texto, método, activación),))
+    ("Difusos", (("Fuzzy-Derivada (centroide)", "CENTROIDE", None), ("Resp. media máximo", "MEDIA_MAXIMOS", None),
+                 ("Centro suma", "CENTRO_SUMAS", None))),
+    ("Redes neuronales", (("Red neuronal sigmoide", "NEURONAL", "SIGMOIDE"),
+                          ("Red neuronal tangente hiperbólica", "NEURONAL", "TANH"),
+                          ("Red neuronal ReLU", "NEURONAL", "RELU"))),
+    ("Otros", (("Aprendizaje por refuerzo (PPO)", "REFUERZO", None), ("Híbrido (atención)", "HIBRIDO", None))),
+)
+OPCIONES_METODO = tuple(o for _grupo, opciones in GRUPOS_METODOS for o in opciones)
+
 
 class App(VistaSimulador, VistaRespuesta, VistaComparar, VistaPWM, VistaDifusa, VistaMonitor, Exportar, ctk.CTk):
     def __init__(self, carpeta_registro=None, oculta=False):
@@ -118,15 +128,15 @@ class App(VistaSimulador, VistaRespuesta, VistaComparar, VistaPWM, VistaDifusa, 
 
         sec = self._seccion("Control")
         self.var_metodo = tk.IntVar(value=-1)
-        for n, metodo in enumerate(METODOS):
-            ctk.CTkRadioButton(sec, text=NOMBRE_METODO[metodo], variable=self.var_metodo, value=n,
-                               command=self._al_elegir_metodo).pack(anchor="w", padx=14, pady=2)
-        ctk.CTkLabel(sec, text="Activación de la red neuronal", anchor="w").pack(fill="x", padx=10, pady=(6, 0))
-        activaciones = {"Tanh": "TANH", "Sigmoide": "SIGMOIDE", "ReLU": "RELU"}
-        self.sel_activacion = ctk.CTkSegmentedButton(
-            sec, values=list(activaciones), command=lambda nombre: self.enviar(f"ACT:{activaciones[nombre]}"))
-        self.sel_activacion.set("Tanh")
-        self.sel_activacion.pack(fill="x", padx=10, pady=(2, 4))
+        self.activacion = "TANH"
+        n = 0
+        for grupo, opciones in GRUPOS_METODOS:
+            ctk.CTkLabel(sec, text=grupo, anchor="w", text_color=GRIS, font=self.f_chica).pack(
+                fill="x", padx=10, pady=(4, 0))
+            for texto, _met, _act in opciones:
+                ctk.CTkRadioButton(sec, text=texto, variable=self.var_metodo, value=n,
+                                   command=self._al_elegir_metodo).pack(anchor="w", padx=18, pady=2)
+                n += 1
         fila = self._fila(sec)
         ctk.CTkLabel(fila, text="Setpoint (cm)").pack(side="left", padx=(0, 6))
         self.ent_sp = self._entrada(fila, 64, "10")
@@ -144,7 +154,7 @@ class App(VistaSimulador, VistaRespuesta, VistaComparar, VistaPWM, VistaDifusa, 
                      text_color=GRIS, font=self.f_chica).pack(fill="x", padx=10, pady=(2, 8))
 
         sec = self._seccion("Estado")
-        self.banner = ctk.CTkLabel(sec, text="", fg_color="#8b1e1e", text_color=TINTA, corner_radius=6,
+        self.banner = ctk.CTkLabel(sec, text="", fg_color="#8b1e1e", text_color="white", corner_radius=6,
                                    wraplength=290, justify="left", anchor="w")
         self.marco_valores = ctk.CTkFrame(sec, fg_color="transparent")
         self.marco_valores.pack(fill="x", padx=10)
@@ -400,8 +410,8 @@ class App(VistaSimulador, VistaRespuesta, VistaComparar, VistaPWM, VistaDifusa, 
         self._poner("pwm_desp", _fmt(s.pwm_desp, "d"))
         self._poner("pwm_eq", _fmt(s.pwm_eq, ".0f"))
         self._poner("u_n", _fmt(s.u_n, "d"))
-        if s.metodo in METODOS and self.var_metodo.get() != METODOS.index(s.metodo):
-            self.var_metodo.set(METODOS.index(s.metodo))  # no dispara el comando: no se envía MET
+        if s.metodo in METODOS:
+            self._marcar_metodo(s.metodo)
 
     def _mostrar_banner(self, texto):
         self.banner.configure(text=f"⚠ {texto}")
@@ -518,10 +528,18 @@ class App(VistaSimulador, VistaRespuesta, VistaComparar, VistaPWM, VistaDifusa, 
         return valor
 
     def _al_elegir_metodo(self):
-        n = self.var_metodo.get()
-        if not self.enviar(f"MET:{n}"):
-            metodo = self.sesion.metodo
-            self.var_metodo.set(METODOS.index(metodo) if metodo in METODOS else -1)
+        _texto, metodo, activacion = OPCIONES_METODO[self.var_metodo.get()]
+        if activacion and self.enviar(f"ACT:{activacion}"):
+            self.activacion = activacion
+        if not self.enviar(f"MET:{METODOS.index(metodo)}"):
+            self._marcar_metodo(self.sesion.metodo)
+
+    def _marcar_metodo(self, metodo):
+        """Marca en la lista el método que informa el ESP32 (no envía nada)."""
+        activacion = self.activacion if metodo == "NEURONAL" else None
+        n = next((k for k, (_t, m, a) in enumerate(OPCIONES_METODO) if m == metodo and a == activacion), -1)
+        if self.var_metodo.get() != n:
+            self.var_metodo.set(n)
 
     def _enviar_sp(self, valor=None):
         if valor is None:

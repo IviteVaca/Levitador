@@ -1,14 +1,14 @@
 /*
  * Levitador neumático — ESP32 + HC-SR04 + ventilador PWM (core ESP32 3.x)
  *
- * Este archivo solo tiene hardware y comandos serie. Cada modo de control está en
- * src/control/: modo_difuso, modo_neuronal, modo_refuerzo y modo_hibrido.
+ * Este archivo solo tiene hardware y comandos serie. Cada modo de control tiene su
+ * propia carpeta en src/modos/.
  *
  * Comandos: START STOP ESTADO SP:x MET:n(0..5) ACT:TANH|SIGMOIDE|RELU GAN GAN:e,de,u,ki
  *           TEST:e,de PWM:n MEDIR BARRIDO:SUBE|BAJA ESPERA:ms PINES:trig,echo,fan
  */
 #include "Sensor.h"
-#include "src/control/controlador.h"
+#include "src/modos/controlador.h"
 #include "src/protocolo.h"
 
 static constexpr uint32_t LEDC_FREQ = 20000;
